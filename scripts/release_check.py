@@ -16,6 +16,12 @@ PATTERNS = [
     re.compile(rb"sk-(?:proj-)?[A-Za-z0-9_-]{32,}"),
     re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     re.compile(rb"gh[pousr]_[A-Za-z0-9]{30,}"),
+    re.compile(rb"github_pat_[A-Za-z0-9_]{40,}"),
+    re.compile(rb"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
+    re.compile(rb"\bxox[baprs]-[A-Za-z0-9-]{20,}"),
+    re.compile(rb"\bnpm_[A-Za-z0-9]{36}\b"),
+    re.compile(rb"\bhf_[A-Za-z0-9]{30,}\b"),
+    re.compile(rb"-----BEGIN (?:DSA |ENCRYPTED )?PRIVATE KEY-----"),
 ]
 BLOCKED = re.compile(
     r"(^|/)(?:\.env(?:\..*)?|node_modules|\.venv|dist|data|\.acceptance-work|"

@@ -50,6 +50,16 @@ coverage.xml
 *.lcov
 .hypothesis/
 .pytest_cache/
+
+# Local review and incident reports. Tracked release documents remain tracked.
+/*_REPORT.md
+/*_ACCEPTANCE.md
+/*_ASSESSMENT.md
+/*_AUDIT.md
+/M05_*.md
+/MILESTONE_*.md
+/PRIVATE_*.md
+/IMPLEMENTATION_PLAN.md
 cover/
 
 # Translations

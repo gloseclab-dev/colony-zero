@@ -14,3 +14,14 @@ def test_secret_scanner_detects_synthetic_patterns_without_echoing_them():
     assert scan(("gsk_" + "a" * 35).encode())
     assert scan(("-----BEGIN " + "PRIVATE KEY-----").encode())
     assert not scan(b"COLONY_MODE=mock")
+
+
+def test_secret_scanner_covers_additional_credential_formats():
+    # Construct fictional values so the source itself contains no credential-shaped literals.
+    for prefix, suffix in (("github" + "_pat_", "a" * 45),
+                           ("AK" + "IA", "A" * 16),
+                           ("xo" + "xb-", "1" * 24),
+                           ("np" + "m_", "a" * 36),
+                           ("h" + "f_", "a" * 32),
+                           ("-----BEGIN " + "ENCRYPTED PRIVATE KEY", "-----")):
+        assert scan((prefix + suffix).encode())

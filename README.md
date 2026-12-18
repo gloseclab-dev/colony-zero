@@ -156,11 +156,11 @@ npm.cmd test
 npm.cmd run build
 ```
 
-Run `python scripts/release_check.py --links` to check the release inventory and documentation. CI is configured for Windows and Linux. Local validation and remote CI results are recorded separately in the release report when available.
+Run `python scripts/release_check.py --links` to check the release inventory and documentation. The [Windows and Ubuntu CI run](https://github.com/gloseclab-dev/colony-zero/actions/runs/50244310278) passed for `fff1d2f`. Later changes require fresh validation. Local results are recorded separately.
 
 ## Roadmap and limitations
 
-- Resolve the Milestone 05 database incident and review local API authorization.
+- Retain the open Milestone 05 incident and review local API authorization before release.
 - Establish reproducible clean-clone validation and release documentation.
 - Validate sustained 3D performance on target hardware before formal acceptance.
 - Continue experimental visual improvements after acceptance criteria are met.

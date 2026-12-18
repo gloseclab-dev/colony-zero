@@ -56,6 +56,11 @@ def test_operator_boundary_http_websocket_and_reviewer(monkeypatch, tmp_path):
             assert closed.value.code == 1008
         assert client.portal.call(lambda: len(main.app.state.runtime.events.subscribers)) == 0
         reviewer = "reviewer_test_" + "b" * 48
+        for invalid in (OPERATOR_TOKEN, " " * 48, "r" * 129):
+            monkeypatch.setenv("COLONY_MEMORY_REVIEW_TOKEN", invalid)
+            assert client.get("/api/v1/memory-publications", headers={
+                **headers, "X-Colony-Reviewer-Token": invalid
+            }).status_code == 503
         monkeypatch.setenv("COLONY_MEMORY_REVIEW_TOKEN", reviewer)
         assert client.get("/api/v1/memory-publications",
                           headers={"X-Colony-Reviewer-Token": reviewer}).status_code == 401

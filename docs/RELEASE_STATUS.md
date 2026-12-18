@@ -2,6 +2,8 @@
 
 **Public release: NO-GO.** COLONY ZERO is an experimental prototype. This status remains in effect until the outstanding findings are reviewed and the release owner approves publication.
 
+The [Windows and Ubuntu CI run](https://github.com/gloseclab-dev/colony-zero/actions/runs/50244310278) passed for commit `fff1d2f`. That result covers the checked commit only. Subsequent changes require a new CI run.
+
 ## Open findings
 
 - The Milestone 05 acceptance process wrote to an existing backend/database. The historical database identity remains unconfirmed. The owner accepted documented residual risk for fresh isolated alpha preparation only. The incident remains OPEN. Preserve affected records and investigation reports. Do not inspect or delete an unknown database as part of release automation.

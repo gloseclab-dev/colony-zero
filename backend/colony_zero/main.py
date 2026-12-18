@@ -161,7 +161,10 @@ def _authorize_local_reviewer(request: Request) -> str:
     """Authorize a local bearer reviewer without asserting an OS account identity."""
     expected = os.environ.get("COLONY_MEMORY_REVIEW_TOKEN", "")
     supplied = request.headers.get("X-Colony-Reviewer-Token", "")
-    if len(expected) < 43:
+    operator = os.environ.get("COLONY_OPERATOR_TOKEN", "")
+    if not _valid_operator_token(expected) or secrets.compare_digest(
+        expected.encode("utf-8"), operator.encode("utf-8")
+    ):
         raise HTTPException(status_code=503, detail="Local memory reviewer authorization is not configured")
     if not supplied or not secrets.compare_digest(supplied.encode("utf-8"), expected.encode("utf-8")):
         raise HTTPException(status_code=403, detail="Local memory reviewer authorization failed")
