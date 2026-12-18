@@ -51,11 +51,14 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 
-# Local review and incident reports. Tracked release documents remain tracked.
+# Local review and incident reports. Keep historical milestone reports private.
+# Ignore rules do not remove copies already present in Git history.
 /*_REPORT.md
 /*_ACCEPTANCE.md
 /*_ASSESSMENT.md
 /*_AUDIT.md
+/*_REVIEW.md
+/*_PLAN.md
 /M05_*.md
 /MILESTONE_*.md
 /PRIVATE_*.md
