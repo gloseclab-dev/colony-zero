@@ -1376,26 +1376,33 @@ async def test_queued_cancellation_does_not_execute_after_active_task_finishes(t
 
 @pytest.mark.asyncio
 async def test_graceful_shutdown_requeues_active_task_and_retry_is_idempotent(tmp_path):
-    settings = make_settings(tmp_path)
+    # Allow slow CI runners while keeping the recovery test bounded.
+    settings = make_settings(tmp_path, mode="mock", task_timeout_seconds=60)
     first = Runtime(settings)
+    first_message_persisted = asyncio.Event()
+    publish = first.events.publish
+
+    async def hold_after_first_message(event_type, payload, **kwargs):
+        event = await publish(event_type, payload, **kwargs)
+        if event_type == "message.created":
+            first_message_persisted.set()
+            await asyncio.Event().wait()
+        return event
+
+    first.events.publish = hold_after_first_message
     await first.start()
-    task = await first.submit_task(title="Recover on graceful shutdown")
-    for _ in range(100):
-        if first.get_task(task["id"])["status"] == "RUNNING":
-            break
-        await asyncio.sleep(0.005)
-    await asyncio.sleep(0.055)
-    await first.stop()
+    try:
+        task = await first.submit_task(title="Recover on graceful shutdown")
+        await asyncio.wait_for(first_message_persisted.wait(), timeout=30)
+    finally:
+        await first.stop()
     assert first.get_task(task["id"])["status"] == "QUEUED"
 
     second = Runtime(settings)
     await second.start()
     try:
-        for _ in range(100):
-            current = second.get_task(task["id"])
-            if current["status"] in {"COMPLETED", "FAILED"}:
-                break
-            await asyncio.sleep(0.02)
+        await asyncio.wait_for(second._queue.join(), timeout=60)
+        current = second.get_task(task["id"])
         assert current["status"] == "COMPLETED"
         with connect(second.database_path) as connection:
             assert connection.execute(
