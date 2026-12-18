@@ -1,0 +1,11 @@
+{
+  "default": "deny",
+  "agents": {
+    "architect": ["task.execute", "message.send", "dataset.read.synthetic", "world.update", "memory.read", "memory.collective.read"],
+    "sentinel": ["task.execute", "message.send", "dataset.read.synthetic", "world.update", "memory.read", "memory.collective.read"],
+    "analyst": ["task.execute", "message.send", "dataset.read.synthetic", "world.update", "memory.read", "memory.collective.read"],
+    "specter": ["task.execute", "message.send", "dataset.read.synthetic", "world.update", "memory.read", "memory.collective.read"],
+    "mnemos": ["task.execute", "message.send", "dataset.read.synthetic", "world.update", "memory.write", "memory.read", "memory.publish.request", "memory.collective.read"]
+  },
+  "denied_capabilities": ["shell.execute", "filesystem.arbitrary", "network.arbitrary", "external.modify"]
+}
