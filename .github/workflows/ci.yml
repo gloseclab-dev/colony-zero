@@ -1,0 +1,79 @@
+name: Release candidate checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      COLONY_MODE: mock
+      COLONY_LLM_LOCAL_ONLY: "true"
+      COLONY_GROQ_CLOUD_CONSENT: "false"
+      COLONY_GEMINI_CLOUD_CONSENT: "false"
+      COLONY_CLOUD_PRIVATE_MEMORY_CONSENT: "false"
+      COLONY_CLOUD_COLLECTIVE_MEMORY_CONSENT: "false"
+      npm_config_audit: "false"
+      npm_config_fund: "false"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5
+        with:
+          python-version: "3.13.2"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22.14.0"
+      - name: Verify manifest, secrets, documentation and lock metadata
+        run: python scripts/release_check.py --history --links
+      - name: Create isolated Python environment
+        run: |
+          python -m venv .venv
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            echo "PYTHON=./.venv/Scripts/python.exe" >> "$GITHUB_ENV"
+          else
+            echo "PYTHON=./.venv/bin/python" >> "$GITHUB_ENV"
+          fi
+      - name: Install locked Python dependencies
+        run: |
+          "$PYTHON" -m pip install --require-hashes --no-deps -r requirements.lock
+          "$PYTHON" -m pip install --no-deps --no-build-isolation -e .
+          "$PYTHON" -m pip check
+      - name: Backend tests
+        run: '"$PYTHON" scripts/ci_tests.py -q'
+      - name: Install and verify frontend dependencies
+        working-directory: frontend
+        run: |
+          npm ci
+          npm ls --depth=0
+      - name: Frontend tests and type checking
+        working-directory: frontend
+        run: |
+          npm test
+          npm run typecheck
+      - name: Production build
+        working-directory: frontend
+        run: npm run build
+      - name: Isolated launcher smoke test
+        run: '"$PYTHON" scripts/ci_smoke.py'
+      - name: Check whitespace
+        run: git diff --check

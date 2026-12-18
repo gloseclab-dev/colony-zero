@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>COLONY ZERO · WebGL diagnostic</title>
+<body style="background:#091421;color:#d6eaf4;font:15px Consolas,monospace;padding:24px">
+<h1>Local WebGL diagnostic</h1>
+<pre id="result">Testing a temporary canvas…</pre>
+<script type="module">
+import { WebGLRenderer, Scene, PerspectiveCamera } from 'three';
+
+const canvas = document.createElement('canvas');
+canvas.width = canvas.height = 64;
+const result = { context: false, renderer: false, rendered: false };
+let renderer, context;
+canvas.addEventListener('webglcontextcreationerror', event => {
+  result.contextCreationError = event.statusMessage || 'No driver message';
+});
+try {
+  context = canvas.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
+  result.context = !!context;
+  if (context) result.version = context.getParameter(context.VERSION);
+  renderer = new WebGLRenderer({ canvas, ...(context ? { context } : {}),
+    antialias: false, powerPreference: 'low-power' });
+  result.renderer = true;
+  renderer.render(new Scene(), new PerspectiveCamera());
+  result.rendered = !renderer.getContext().isContextLost();
+  result.glError = renderer.getContext().getError();
+} catch (error) {
+  result.exception = error instanceof Error ? error.name + ': ' + error.message : 'Unknown error';
+} finally {
+  if (renderer) {
+    renderer.dispose();
+    renderer.forceContextLoss();
+  } else {
+    context?.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+  document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+}
+</script>
+</body>
+</html>

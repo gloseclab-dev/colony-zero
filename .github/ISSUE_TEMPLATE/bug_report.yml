@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible issue using synthetic data
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include credentials, private databases, real telemetry or sensitive logs. Report security issues privately."
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Platform and versions
+      description: Include Python, Node.js and browser versions without personal paths.
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

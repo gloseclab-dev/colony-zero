@@ -50,6 +50,19 @@ coverage.xml
 *.lcov
 .hypothesis/
 .pytest_cache/
+
+# Local review and incident reports. Keep historical milestone reports private.
+# Ignore rules do not remove copies already present in Git history.
+/*_REPORT.md
+/*_ACCEPTANCE.md
+/*_ASSESSMENT.md
+/*_AUDIT.md
+/*_REVIEW.md
+/*_PLAN.md
+/M05_*.md
+/MILESTONE_*.md
+/PRIVATE_*.md
+/IMPLEMENTATION_PLAN.md
 cover/
 
 # Translations
@@ -219,5 +232,53 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
+# Local secrets and credentials (keep the reviewed template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+credentials*.json
+secrets*.json
+.npmrc
+
+# Local databases and SQLite sidecars, including temporary workspaces
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+.acceptance-work/
+.release-work/
+*.dump
+*.sql.gz
+
+# Runtime diagnostics, generated frontend state and caches
+*.log
+*.tsbuildinfo
+node_modules/
+dist/
+.venv/
+coverage/
+.vite/
+.idea/
+.vscode/
+*.har
+*.heapdump
+*.cpuprofile
+
 # Streamlit
 .streamlit/secrets.toml
+
+# COLONY ZERO local runtime state and environments
+.env
+data/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/

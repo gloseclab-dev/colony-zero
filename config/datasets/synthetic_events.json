@@ -1,0 +1,13 @@
+{
+  "dataset_id": "synthetic.demo.v1",
+  "label": "Synthetic defensive lab telemetry",
+  "notice": "Entirely fictional records for local demonstration; no real indicators or systems.",
+  "events": [
+    {"id": "SYN-EVT-001", "timestamp": "2026-01-15T09:00:00Z", "source": "lab-host-01", "kind": "auth_failure_burst", "count": 8, "window_minutes": 3, "severity": "medium"},
+    {"id": "SYN-EVT-002", "timestamp": "2026-01-15T09:04:00Z", "source": "lab-host-01", "kind": "auth_success", "count": 1, "window_minutes": 1, "severity": "low"},
+    {"id": "SYN-EVT-003", "timestamp": "2026-01-15T09:10:00Z", "source": "lab-host-02", "kind": "outbound_policy_block", "count": 2, "window_minutes": 1, "severity": "low"}
+  ],
+  "advisories": [
+    {"id": "SYN-ADV-001", "title": "Fictional Lab Advisory: Example Service Update", "published": "2026-01-10", "summary": "Synthetic training record recommending review of a fictional service configuration.", "affected_product": "Example Service (fictional)"}
+  ]
+}

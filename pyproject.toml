@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling==1.27.0", "editables==0.5"]
+build-backend = "hatchling.build"
+
+[project]
+name = "colony-zero"
+version = "0.1.0a0"
+description = "Local-first multi-agent cybersecurity research laboratory"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "anyio>=4,<5",
+  "fastapi>=0.115,<1",
+  "google-genai==2.22.0",
+  "httpx>=0.28,<1",
+  "pydantic-settings>=2.7,<3",
+  "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.0.3,<10", "pytest-asyncio>=0.25,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/colony_zero"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"

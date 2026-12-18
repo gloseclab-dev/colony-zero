@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">COLONY ZERO mark</title>
+  <desc id="desc">A cyan hexagonal core inside a segmented orbital ring on graphite.</desc>
+  <rect width="128" height="128" rx="20" fill="#101d2d"/>
+  <g fill="none" stroke="#357481" stroke-width="1.5">
+    <circle cx="64" cy="64" r="51"/><circle cx="64" cy="64" r="43"/>
+    <circle cx="64" cy="64" r="36"/>
+  </g>
+  <g fill="none" stroke="#83e9e6" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M64 37 88 51 88 77 64 91 40 77 40 51Z"/>
+    <path d="m40 64 24-14 24 14-24 14Z"/>
+    <path d="M64 50v28"/>
+  </g>
+  <g stroke="#45b5c1" stroke-width="3">
+    <path d="M64 8v7M112 36l-6 4M112 92l-6-4M64 113v7M16 92l6-4M16 36l6 4"/>
+  </g>
+</svg>
